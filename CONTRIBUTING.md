@@ -1,16 +1,16 @@
 # Contributing to spacy-conll
 
-If you want to fix a bug, first open [an issue](https://github.com/BramVanroy/spacy_conll/issues) and say that you are working on it. Other people with the same problem then know that a fix is on the way.
+If you want to fix a bug, first open [an issue](https://github.com/BramVanroy/spacy-conll/issues) and say that you are working on it. Other people with the same problem then know that a fix is on the way.
 
-If you want to add a feature, discuss the approach first in the [Discussions](https://github.com/BramVanroy/spacy_conll/discussions).
+If you want to add a feature, discuss the approach first in the [Discussions](https://github.com/BramVanroy/spacy-conll/discussions).
 
 ## Setup
 
 The project uses [uv](https://docs.astral.sh/uv/). Clone the repository and install the package with all development tools. This also installs the English spaCy model `en_core_web_sm` that the tests need.
 
 ```shell
-git clone https://github.com/BramVanroy/spacy_conll.git
-cd spacy_conll
+git clone https://github.com/BramVanroy/spacy-conll.git
+cd spacy-conll
 uv sync
 uv run pre-commit install
 ```

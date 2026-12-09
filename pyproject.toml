@@ -55,11 +55,11 @@ conll_formatter = "spacy_conll.formatter:create_conll_formatter"
 disable_sbd = "spacy_conll.utils:create_spacy_disable_sentence_segmentation"
 
 [project.urls]
-Homepage = "https://github.com/BramVanroy/spacy_conll"
-Documentation = "https://bramvanroy.github.io/spacy_conll"
-Repository = "https://github.com/BramVanroy/spacy_conll"
-Issues = "https://github.com/BramVanroy/spacy_conll/issues"
-Changelog = "https://github.com/BramVanroy/spacy_conll/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/BramVanroy/spacy-conll"
+Documentation = "https://bramvanroy.github.io/spacy-conll"
+Repository = "https://github.com/BramVanroy/spacy-conll"
+Issues = "https://github.com/BramVanroy/spacy-conll/issues"
+Changelog = "https://github.com/BramVanroy/spacy-conll/blob/main/CHANGELOG.md"
 
 [build-system]
 requires = ["hatchling>=1.27", "hatch-vcs>=0.5"]

@@ -1,4 +1,4 @@
-"""Tests for whitespace tokens and MISC (https://github.com/BramVanroy/spacy_conll/issues/35)."""
+"""Tests for whitespace tokens and MISC (https://github.com/BramVanroy/spacy-conll/issues/35)."""
 
 import pytest
 import spacy

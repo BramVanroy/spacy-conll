@@ -1,9 +1,9 @@
 site_name: spacy-conll
 site_description: Convert spaCy and UDPipe parses to CoNLL-U and back
-site_url: https://bramvanroy.github.io/spacy_conll/
+site_url: https://bramvanroy.github.io/spacy-conll/
 
-repo_url: https://github.com/BramVanroy/spacy_conll
-repo_name: BramVanroy/spacy_conll
+repo_url: https://github.com/BramVanroy/spacy-conll
+repo_name: BramVanroy/spacy-conll
 edit_uri: edit/main/docs/
 
 # Fail the build on broken internal links and other warnings.

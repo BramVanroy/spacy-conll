@@ -1,9 +1,9 @@
 # spacy-conll
 
-[![CI](https://github.com/BramVanroy/spacy_conll/actions/workflows/ci.yml/badge.svg)](https://github.com/BramVanroy/spacy_conll/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/BramVanroy/spacy_conll/branch/main/graph/badge.svg)](https://codecov.io/gh/BramVanroy/spacy_conll)
+[![CI](https://github.com/BramVanroy/spacy-conll/actions/workflows/ci.yml/badge.svg)](https://github.com/BramVanroy/spacy-conll/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/BramVanroy/spacy-conll/branch/main/graph/badge.svg)](https://codecov.io/gh/BramVanroy/spacy-conll)
 [![PyPI](https://img.shields.io/pypi/v/spacy-conll)](https://pypi.org/project/spacy-conll/)
-[![Docs](https://img.shields.io/badge/docs-bramvanroy.github.io-blue)](https://bramvanroy.github.io/spacy_conll)
+[![Docs](https://img.shields.io/badge/docs-bramvanroy.github.io-blue)](https://bramvanroy.github.io/spacy-conll)
 
 spacy-conll is a spaCy pipeline component that formats parsed documents as [CoNLL-U](https://universaldependencies.org/format.html). It also reads CoNLL-U into spaCy `Doc` objects and includes the command line tool `parse-as-conll`. It works with spaCy models and, as an optional backend, with [spacy-udpipe](https://github.com/TakeLab/spacy-udpipe).
 
@@ -46,7 +46,7 @@ parse-as-conll en_core_web_sm spacy --input-str "I like cookies."
 
 ## Documentation
 
-The [documentation](https://bramvanroy.github.io/spacy_conll) has a usage guide, the API reference and a [migration guide](https://bramvanroy.github.io/spacy_conll/migration/) for v4 users. See `examples/` for runnable scripts and the [changelog](CHANGELOG.md) for the release history.
+The [documentation](https://bramvanroy.github.io/spacy-conll) has a usage guide, the API reference and a [migration guide](https://bramvanroy.github.io/spacy-conll/migration/) for v4 users. See `examples/` for runnable scripts and the [changelog](CHANGELOG.md) for the release history.
 
 ## Contributing
 

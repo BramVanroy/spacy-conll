@@ -4,7 +4,7 @@ from spacy_conll.formatter import ConllFormatter
 
 
 def test_set_token_conll(spacy_token: Token):
-    """Test for https://github.com/BramVanroy/spacy_conll/issues/29"""
+    """Test for https://github.com/BramVanroy/spacy-conll/issues/29"""
     formatter = ConllFormatter()
     assert formatter._set_token_conll(spacy_token)._.get("conll") == {
         "ID": 1,
