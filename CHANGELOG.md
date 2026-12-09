@@ -8,9 +8,9 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
-- `ConllParser.parse_conll_text_as_spacy` and `ConllParser.parse_conll_file_as_spacy` take `strict` (default `True`). With `strict=False`, HEAD and DEPREL may be `_`, for example in CoNLL-U that is tagged but not parsed. Every sentence block still becomes one spaCy sentence ([#34](https://github.com/BramVanroy/spacy_conll/issues/34)).
-- `ConllParser.parse_text_as_conll` and `ConllParser.parse_file_as_conll` take `sent_ids`, your own IDs for the `# sent_id` lines ([#28](https://github.com/BramVanroy/spacy_conll/issues/28)).
-- CoNLL-U Plus support. The formatter option `columns` selects and orders the output columns, including custom columns such as `PARSEME:MWE`, and writes a `# global.columns` line at the start of the output. `ConllParser.parse_conll_text_as_spacy` and `ConllParser.parse_conll_file_as_spacy` read the `# global.columns` line. Missing standard columns are read as `_` and custom columns are stored in `Token._.conll_custom_columns`. The columns are stored in `Doc._.conll_columns` and the formatter writes the doc with them, unless it has its own `columns` ([#26](https://github.com/BramVanroy/spacy_conll/issues/26)).
+- `ConllParser.parse_conll_text_as_spacy` and `ConllParser.parse_conll_file_as_spacy` take `strict` (default `True`). With `strict=False`, HEAD and DEPREL may be `_`, for example in CoNLL-U that is tagged but not parsed. Every sentence block still becomes one spaCy sentence ([#34](https://github.com/BramVanroy/spacy-conll/issues/34)).
+- `ConllParser.parse_text_as_conll` and `ConllParser.parse_file_as_conll` take `sent_ids`, your own IDs for the `# sent_id` lines ([#28](https://github.com/BramVanroy/spacy-conll/issues/28)).
+- CoNLL-U Plus support. The formatter option `columns` selects and orders the output columns, including custom columns such as `PARSEME:MWE`, and writes a `# global.columns` line at the start of the output. `ConllParser.parse_conll_text_as_spacy` and `ConllParser.parse_conll_file_as_spacy` read the `# global.columns` line. Missing standard columns are read as `_` and custom columns are stored in `Token._.conll_custom_columns`. The columns are stored in `Doc._.conll_columns` and the formatter writes the doc with them, unless it has its own `columns` ([#26](https://github.com/BramVanroy/spacy-conll/issues/26)).
 - `parse-as-conll` has the options `--columns NAME [NAME ...]` (CoNLL-U Plus output) and `--sent-ids-file` (one sentence ID per line, implies `--include-headers`). Invalid column names and a wrong number of IDs end with an error message and exit code 2.
 
 ### Changed
@@ -27,7 +27,7 @@ All notable changes to this project are documented in this file. The format is b
 - Errors for invalid CoNLL-U input name the line and the field.
 - The options of `parse-as-conll` use hyphens: `-f/--input-file`, `--input-str`, `--input-encoding`, `-o/--output-file`, `--output-encoding` (default `utf-8`), `--disable-sbd`, `--is-tokenized`, `--include-headers`, `--[no-]renumber-sent-ids`, `--n-process`, `--ignore-pipe-errors`, `--[no-]split-on-newline` and `-v/--verbose`. One of `--input-file` and `--input-str` is required. The short flags `-a`, `-b`, `-c`, `-s`, `-t`, `-d`, `-e` and `-j` are removed.
 - `conll_pd` is computed from `conll` when it is accessed and is not stored in the doc. `ConllParser.parse_text_as_conll` accepts `n_process` other than 1 when pandas is enabled, so `disable_pandas=True` is no longer needed for multiprocessing.
-- Documentation moved to MkDocs, published at https://bramvanroy.github.io/spacy_conll. Development happens on `main`, the `dev` branch is gone.
+- Documentation moved to MkDocs, published at https://bramvanroy.github.io/spacy-conll. Development happens on `main`, the `dev` branch is gone.
 
 ### Removed
 
@@ -45,7 +45,7 @@ All notable changes to this project are documented in this file. The format is b
 - Reading CoNLL-U text without token lines (empty, only whitespace or only comments) raised an error. It now gives an empty `Doc`.
 - `n_process=-1` skipped the multiprocessing checks.
 - The output started with a stray newline when the first line of the input was empty.
-- Newlines, tabs and repeated spaces in the input gave token lines with tabs or newlines in FORM and LEMMA, and a `# text` line that spanned several lines, so the output was not valid CoNLL-U ([#35](https://github.com/BramVanroy/spacy_conll/issues/35)). Whitespace tokens are now left out, IDs and heads are renumbered, and the whitespace is written to `MISC` as `SpacesAfter` or `SpacesBefore` following the UD convention. Whitespace tokens have `None` as their CoNLL extensions, and sentences that only contain whitespace are skipped.
+- Newlines, tabs and repeated spaces in the input gave token lines with tabs or newlines in FORM and LEMMA, and a `# text` line that spanned several lines, so the output was not valid CoNLL-U ([#35](https://github.com/BramVanroy/spacy-conll/issues/35)). Whitespace tokens are now left out, IDs and heads are renumbered, and the whitespace is written to `MISC` as `SpacesAfter` or `SpacesBefore` following the UD convention. Whitespace tokens have `None` as their CoNLL extensions, and sentences that only contain whitespace are skipped.
 - The formatter replaced the `MISC` value that was read from CoNLL-U. It now keeps all entries other than `SpaceAfter`, `SpacesAfter` and `SpacesBefore`.
 - Reading CoNLL-U added a space after the last token of every sentence, so `SpaceAfter=No` on that token was lost when the doc was written again.
 
@@ -106,7 +106,7 @@ Specific changes:
 ## [3.1.0] - 2021-10-31
 
 - **[conllparser]** The CoNLLParser can now parse a given CoNLL string or text file into a spaCy Doc.
-  ([#14](https://github.com/BramVanroy/spacy_conll/pull/14) Parse conllu 2 spacy object, contributed by
+  ([#14](https://github.com/BramVanroy/spacy-conll/pull/14) Parse conllu 2 spacy object, contributed by
   [shaked571](https://github.com/shaked571))
 
 
@@ -122,7 +122,7 @@ Specific changes:
 
 ## [3.0.0] - 2021-07-12
 
-- **[general]** Breaking change: spaCy v3 required (closes [#8](https://github.com/BramVanroy/spacy_conll/issues/8))
+- **[general]** Breaking change: spaCy v3 required (closes [#8](https://github.com/BramVanroy/spacy-conll/issues/8))
 - **[init_parser]** Breaking change: in all cases, `is_tokenized` now disables sentence segmentation
 - **[init_parser]** Breaking change: no more default values for parser or model anywhere. Important to note here that
   spaCy does not work with short-hand codes such as `en` any more. You have to provide the full model name, e.g.
